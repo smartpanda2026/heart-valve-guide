@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Protocol: Valvular Heart Disease — Complete Management Guide</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+            background: #eef2f7;
+            color: #1a1a2e;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1600px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -12px rgba(0, 20, 60, 0.15);
+            padding: 2rem 2rem 2.5rem;
+        }
+
+        h1 {
+            font-weight: 700;
+            font-size: 2.2rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #0d2137;
+            border-bottom: 3px solid #e2e8f0;
+            padding-bottom: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
+        h2 {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: #0d2137;
+            margin: 1.8rem 0 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e8edf2;
+        }
+
+        h3 {
+            font-weight: 600;
+            font-size: 1.15rem;
+            color: #1a365d;
+            margin: 1.2rem 0 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #1a3a5c;
+            margin: 0.8rem 0 0.4rem;
+        }
+
+        .header-group {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .subhead {
+            color: #3a5a7c;
+            font-weight: 400;
+            font-size: 0.9rem;
+            background: #e8edf5;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            margin-left: 0.75rem;
+        }
+
+        .grid-2col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        @media (max-width: 1100px) {
+            .grid-2col {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            border: 1px solid #dce3eb;
+            box-shadow: 0 4px 12px rgba(0, 20, 60, 0.06);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #f0f4f9 0%, #e4ecf5 100%);
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #0d2137;
+            border-bottom: 1px solid #d5dde8;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .badge {
+            background: #1e4a6b;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.25rem 0.8rem;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .badge-red {
+            background: #b33030;
+        }
+        .badge-green {
+            background: #2d6b4f;
+        }
+        .badge-orange {
+            background: #c56a1a;
+        }
+        .badge-purple {
+            background: #5a3d6b;
+        }
+        .badge-blue {
+            background: #2d5a8b;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #dce3ed;
+            padding: 0.6rem 1.4rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1a365d;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            font-family: inherit;
+            letter-spacing: 0.3px;
+        }
+        .btn:hover {
+            background: #c4d0e0;
+            transform: translateY(-1px);
+        }
+        .btn-reset {
+            background: #ffffff;
+            border: 2px solid #b0c0d4;
+        }
+        .btn-reset:hover {
+            background: #f0f4f9;
+            border-color: #8aa4c0;
+        }
+
+        .pill {
+            background: #e8edf5;
+            border-radius: 40px;
+            padding: 0.2rem 0.9rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+            letter-spacing: 0.3px;
+        }
+        .pill-red {
+            background: #fce4e4;
+            color: #7a1f1f;
+            border: 1px solid #e8b0b0;
+        }
+        .pill-green {
+            background: #d4f0d4;
+            color: #1a4a1a;
+            border: 1px solid #a0d0a0;
+        }
+        .pill-orange {
+            background: #fdf0e0;
+            color: #6b3a1a;
+            border: 1px solid #e0c0a0;
+        }
+        .pill-blue {
+            background: #d4e4f8;
+            color: #1a3a6b;
+            border: 1px solid #a0c0e0;
+        }
+        .pill-purple {
+            background: #e8d4f5;
+            color: #3a1a5a;
+            border: 1px solid #c0a0d8;
+        }
+
+        /* Glossary */
+        .glossary-card {
+            background: #f8fafd;
+            border: 2px solid #c4d4e8;
+            border-radius: 16px;
+            padding: 1.2rem 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .glossary-card h3 {
+            margin-top: 0;
+            color: #1a4a6b;
+            border-bottom: 2px solid #d5dde8;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1rem;
+        }
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.5rem 1.5rem;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 1000px) {
+            .glossary-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        @media (max-width: 600px) {
+            .glossary-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .glossary-item {
+            display: flex;
+            gap: 0.5rem;
+            align-items: baseline;
+            padding: 0.3rem 0;
+        }
+        .glossary-item .term {
+            font-weight: 700;
+            color: #1a3a5c;
+            min-width: 85px;
+            white-space: nowrap;
+            font-size: 0.8rem;
+        }
+        .glossary-item .def {
+            color: #3a5a7c;
+            font-size: 0.8rem;
+        }
+
+        /* Decision Tree */
+        .tree-node {
+            background: #f8fafc;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            border-left: 6px solid #3a6b8c;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+            transition: all 0.2s;
+        }
+        .tree-node.active-node {
+            background: #eef4fa;
+            border-left-color: #1a4a6b;
+            box-shadow: 0 4px 12px rgba(0, 20, 60, 0.1);
+        }
+        .tree-node .question {
+            font-weight: 700;
+            color: #1a365d;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .tree-node .yes-no {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            margin-top: 0.6rem;
+        }
+        .tree-node .yes-no .branch {
+            background: #eef2f7;
+            padding: 0.6rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            border: 2px solid transparent;
+            text-align: left;
+            font-weight: 500;
+        }
+        .tree-node .yes-no .branch:hover {
+            background: #dce3ed;
+            border-color: #b0c0d4;
+            transform: translateY(-1px);
+        }
+        .tree-node .yes-no .branch.active-branch {
+            background: #c4d4e8;
+            border-color: #8aa4c0;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 30, 60, 0.15);
+        }
+
+        /* Stage-specific border colors */
+        .stage-a {
+            border-left-color: #2a8f5a !important;
+        }
+        .stage-b {
+            border-left-color: #b37b4b !important;
+        }
+        .stage-c {
+            border-left-color: #b37b4b !important;
+        }
+        .stage-d {
+            border-left-color: #b33030 !important;
+        }
+
+        .outcome-box {
+            background: #f0f4f9;
+            border-radius: 12px;
+            padding: 1rem 1.4rem;
+            margin-top: 0.8rem;
+            border: 1px solid #d5dde8;
+        }
+        .outcome-box .label {
+            font-weight: 700;
+            color: #1a3a5c;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+        .outcome-red {
+            background: #fef5f5;
+            border-color: #e8c0c0;
+            border-left: 4px solid #b33030;
+        }
+        .outcome-green {
+            background: #f5fdf8;
+            border-color: #c0e0c8;
+            border-left: 4px solid #2a8f5a;
+        }
+        .outcome-yellow {
+            background: #fefdf5;
+            border-color: #e0d8c0;
+            border-left: 4px solid #b37b4b;
+        }
+        .outcome-blue {
+            background: #f5f8fd;
+            border-color: #c0d0e8;
+            border-left: 4px solid #2d5a8b;
+        }
+
+        .highlight-box {
+            background: #f5f8fc;
+            border-left: 6px solid #3a6b8c;
+            padding: 1rem 1.4rem;
+            border-radius: 12px;
+            margin: 1rem 0 0.5rem;
+        }
+
+        .treatment-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            margin: 0.8rem 0;
+        }
+        .treatment-table th {
+            background: #e8edf5;
+            text-align: left;
+            padding: 0.6rem 0.9rem;
+            font-weight: 700;
+            color: #1a365d;
+            font-size: 0.8rem;
+            border-bottom: 2px solid #c4d0e0;
+        }
+        .treatment-table td {
+            padding: 0.7rem 0.9rem;
+            border-bottom: 1px solid #e0e6f0;
+            vertical-align: top;
+            font-size: 0.82rem;
+        }
+        .treatment-table tr:last-child td {
+            border-bottom: none;
+        }
+        .treatment-table tr:hover {
+            background: #fafcfd;
+        }
+
+        .note {
+            background: #fefdf5;
+            border-radius: 12px;
+            padding: 0.9rem 1.3rem;
+            border: 1px solid #e8dfc0;
+            font-size: 0.85rem;
+            margin-top: 1rem;
+        }
+        .note-warning {
+            background: #fef5f5;
+            border: 1px solid #e8c0c0;
+        }
+        .note-info {
+            background: #f5f8fd;
+            border: 1px solid #c0d0e8;
+        }
+
+        .interactive-tip {
+            background: #f0f4f9;
+            border-radius: 12px;
+            padding: 0.7rem 1.2rem;
+            font-size: 0.85rem;
+            color: #2a4a6a;
+            margin-top: 0.6rem;
+            border: 1px dashed #8aa4c0;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem 2rem;
+            font-size: 0.85rem;
+            margin: 1rem 0 0.2rem;
+            padding: 1rem 0;
+            border-top: 2px solid #dce3eb;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e0e6f0;
+            margin: 1.5rem 0;
+        }
+
+        footer {
+            margin-top: 2.5rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5a6a7a;
+            border-top: 2px solid #dce3eb;
+            padding-top: 2rem;
+        }
+
+        .valve-selector {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0;
+        }
+        .valve-btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 1.2rem 1rem;
+            border: 2px solid #d5dde8;
+            border-radius: 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #fafbfd;
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .valve-btn:hover {
+            border-color: #8aa4c0;
+            background: #f0f4f9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 30, 60, 0.1);
+        }
+        .valve-btn.active-valve {
+            border-color: #1e5a8b;
+            background: linear-gradient(135deg, #e8f0f8 0%, #d4e4f5 100%);
+            box-shadow: 0 0 0 4px rgba(30, 90, 139, 0.1);
+        }
+        .valve-btn .valve-icon {
+            font-size: 2.5rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .stage-indicator {
+            display: inline-flex;
+            gap: 0.3rem;
+            align-items: center;
+            margin-left: 0.5rem;
+        }
+        .stage-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #d5dde8;
+            display: inline-block;
+        }
+        .stage-dot.filled {
+            background: #1e5a8b;
+        }
+
+        .monitoring-schedule {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.8rem;
+            margin: 1rem 0;
+        }
+        @media (max-width: 800px) {
+            .monitoring-schedule {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .monitoring-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #e0e6f0;
+        }
+        .monitoring-card .freq {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a4a6b;
+        }
+        .monitoring-card .label-text {
+            font-size: 0.75rem;
+            color: #5a6a7a;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>
+            <div class="header-group">
+                🫀 Valvular Heart Disease: Complete Management Protocol
+                <span class="subhead">ACC/AHA 2020 · ESC/EACTS 2021 · Evidence-Based</span>
+            </div>
+            <button class="btn btn-reset" onclick="resetAll()" title="Reset all selections">↺ Reset All</button>
+        </h1>
+
+        <!-- ===== COMPREHENSIVE ACRONYM GLOSSARY ===== -->
+        <div class="glossary-card">
+            <h3>📖 Complete Acronym Glossary — All Echo & Clinical Parameters Defined</h3>
+            <div class="glossary-grid">
+                <div class="glossary-item"><span class="term">Vmax</span><span class="def"><strong>Peak Transvalvular Velocity</strong> — Maximum blood flow velocity across a valve (m/s). Key parameter for stenosis grading.</span></div>
+                <div class="glossary-item"><span class="term">Mean ΔP</span><span class="def"><strong>Mean Pressure Gradient</strong> — Average pressure difference across a valve (mmHg). Derived from velocity-time integral.</span></div>
+                <div class="glossary-item"><span class="term">AVA</span><span class="def"><strong>Aortic Valve Area</strong> — Cross-sectional area of aortic valve opening (cm²). Calculated by continuity equation.</span></div>
+                <div class="glossary-item"><span class="term">MVA</span><span class="def"><strong>Mitral Valve Area</strong> — Cross-sectional area of mitral valve opening (cm²). Measured by planimetry or PHT method.</span></div>
+                <div class="glossary-item"><span class="term">LVOT</span><span class="def"><strong>Left Ventricular Outflow Tract</strong> — Outflow passage of LV leading to aortic valve.</span></div>
+                <div class="glossary-item"><span class="term">LVOT-VTI</span><span class="def"><strong>LVOT Velocity Time Integral</strong> — Distance blood travels through LVOT in systole (cm). Used to calculate stroke volume.</span></div>
+                <div class="glossary-item"><span class="term">SVi</span><span class="def"><strong>Stroke Volume Index</strong> — Stroke Volume / BSA (mL/m²). Normal ≥35 mL/m². Key in low-flow low-gradient AS.</span></div>
+                <div class="glossary-item"><span class="term">VC</span><span class="def"><strong>Vena Contracta</strong> — Narrowest portion of regurgitant jet (mm or cm). Used for AR, MR, TR severity grading.</span></div>
+                <div class="glossary-item"><span class="term">EROA</span><span class="def"><strong>Effective Regurgitant Orifice Area</strong> — Cross-sectional area of regurgitant orifice (cm²). Calculated by PISA method.</span></div>
+                <div class="glossary-item"><span class="term">RegVol</span><span class="def"><strong>Regurgitant Volume</strong> — Volume of blood leaking backward per beat (mL). RegVol = EROA × VTI of regurgitant jet.</span></div>
+                <div class="glossary-item"><span class="term">RegFrac</span><span class="def"><strong>Regurgitant Fraction</strong> — Percentage of total stroke volume that regurgitates (%). RF = RegVol / Total SV × 100.</span></div>
+                <div class="glossary-item"><span class="term">EF</span><span class="def"><strong>Left Ventricular Ejection Fraction</strong> — Percentage of blood pumped out of LV per beat (%). Normal ≥55%.</span></div>
+                <div class="glossary-item"><span class="term">LVESD</span><span class="def"><strong>LV End-Systolic Diameter</strong> — Internal diameter of LV at end-systole (mm). Marker of LV dilatation.</span></div>
+                <div class="glossary-item"><span class="term">LVESDi</span><span class="def"><strong>LVESD Indexed</strong> — LVESD / BSA (mm/m²). Normalizes LV size to body size.</span></div>
+                <div class="glossary-item"><span class="term">LVEDD</span><span class="def"><strong>LV End-Diastolic Diameter</strong> — Internal diameter of LV at end-diastole (mm).</span></div>
+                <div class="glossary-item"><span class="term">PASP</span><span class="def"><strong>Pulmonary Artery Systolic Pressure</strong> — Estimated systolic PA pressure (mmHg). From TR velocity + estimated RAP.</span></div>
+                <div class="glossary-item"><span class="term">TAPSE</span><span class="def"><strong>Tricuspid Annular Plane Systolic Excursion</strong> — Measure of RV longitudinal function (mm). Normal ≥16 mm.</span></div>
+                <div class="glossary-item"><span class="term">PHT</span><span class="def"><strong>Pressure Half-Time</strong> — Time for pressure gradient to halve (ms). MVA = 220 / PHT for mitral stenosis.</span></div>
+                <div class="glossary-item"><span class="term">PISA</span><span class="def"><strong>Proximal Isovelocity Surface Area</strong> — Hemispherical shell of converging flow. Used to calculate EROA and RegVol.</span></div>
+                <div class="glossary-item"><span class="term">TAVI/TAVR</span><span class="def"><strong>Transcatheter Aortic Valve Implantation/Replacement</strong> — Catheter-based aortic valve replacement.</span></div>
+                <div class="glossary-item"><span class="term">SAVR</span><span class="def"><strong>Surgical Aortic Valve Replacement</strong> — Open-heart surgery to replace aortic valve.</span></div>
+                <div class="glossary-item"><span class="term">PMBC</span><span class="def"><strong>Percutaneous Mitral Balloon Commissurotomy</strong> — Catheter-based opening of stenotic mitral valve.</span></div>
+                <div class="glossary-item"><span class="term">TEER</span><span class="def"><strong>Transcatheter Edge-to-Edge Repair</strong> — Catheter-based clipping of MV leaflets (e.g., MitraClip™).</span></div>
+                <div class="glossary-item"><span class="term">GDMT</span><span class="def"><strong>Guideline-Directed Medical Therapy</strong> — Optimal HF treatment: ACEi/ARB/ARNI, BB, MRA, SGLT2i.</span></div>
+                <div class="glossary-item"><span class="term">STS Score</span><span class="def"><strong>Society of Thoracic Surgeons Risk Score</strong> — Validated calculator for 30-day operative mortality.</span></div>
+                <div class="glossary-item"><span class="term">BNP/NT-proBNP</span><span class="def"><strong>B-type Natriuretic Peptide</strong> — Biomarker of myocardial wall stress. Elevated in significant VHD.</span></div>
+                <div class="glossary-item"><span class="term">BSA</span><span class="def"><strong>Body Surface Area</strong> — Used to index measurements to patient size (m²).</span></div>
+            </div>
+        </div>
+
+        <!-- VALVE SELECTOR -->
+        <div class="card">
+            <div class="card-header">
+                <span>🎯 Step 1: Select the Primary Valve Lesion</span>
+                <span class="badge">Begin Here</span>
+            </div>
+            <div class="card-body">
+                <div class="valve-selector">
+                    <button class="valve-btn active-valve" onclick="selectValve('as', this)" id="btn-as">
+                        <span class="valve-icon">🩸</span>
+                        <strong>Aortic Stenosis</strong>
+                        <br><span style="font-size:0.75rem; font-weight:400;">Stages A, B, C, D<br>TAVI vs SAVR decision</span>
+                    </button>
+                    <button class="valve-btn" onclick="selectValve('ar', this)" id="btn-ar">
+                        <span class="valve-icon">💧</span>
+                        <strong>Aortic Regurgitation</strong>
+                        <br><span style="font-size:0.75rem; font-weight:400;">Acute vs Chronic<br>LVESD thresholds</span>
+                    </button>
+                    <button class="valve-btn" onclick="selectValve('mr', this)" id="btn-mr">
+                        <span class="valve-icon">🔵</span>
+                        <strong>Mitral Regurgitation</strong>
+                        <br><span style="font-size:0.75rem; font-weight:400;">Primary vs Secondary<br>COAPT criteria</span>
+                    </button>
+                    <button class="valve-btn" onclick="selectValve('ms', this)" id="btn-ms">
+                        <span class="valve-icon">🟣</span>
+                        <strong>Mitral Stenosis</strong>
+                        <br><span style="font-size:0.75rem; font-weight:400;">Wilkins Score<br>PMBC vs Surgery</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== AORTIC STENOSIS SECTION ===== -->
+        <div id="section-as" class="valve-section">
+            <h2>🩸 Aortic Stenosis — Complete Management Algorithm</h2>
+
+            <div class="grid-2col">
+                <!-- LEFT: Staging & Diagnosis -->
+                <div>
+                    <div class="card">
+                        <div class="card-header"><span>🔍 AS Staging (ACC/AHA) & Diagnostic Criteria</span><span class="badge">Stage A→D</span></div>
+                        <div class="card-body">
+
+                            <!-- STAGE A -->
+                            <div class="tree-node stage-a">
+                                <div class="question">🟢 <strong>Stage A: At Risk of AS</strong></div>
+                                <div class="outcome-box outcome-green">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li>Bicuspid aortic valve (BAV)</li>
+                                        <li>Aortic valve sclerosis</li>
+                                        <li>Rheumatic heart disease</li>
+                                        <li><strong>Vmax:</strong> &lt;2.0 m/s (no obstruction)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#1a4a1a;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li>Treat cardiovascular risk factors (hypertension, hyperlipidaemia, diabetes)</li>
+                                        <li>Healthy lifestyle: exercise encouraged (no restriction)</li>
+                                        <li>No routine cardiology follow-up required if BAV without dilation</li>
+                                        <li><strong>Echo:</strong> If BAV → echo q3–5 years to monitor for valve dysfunction and aortopathy</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STAGE B -->
+                            <div class="tree-node stage-b">
+                                <div class="question">🟡 <strong>Stage B: Progressive AS</strong> (Mild–Moderate)</div>
+                                <div class="outcome-box outcome-yellow">
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Parameter</th><th>Mild AS</th><th>Moderate AS</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Vmax</strong></td><td>2.0–2.9 m/s</td><td>3.0–3.9 m/s</td></tr>
+                                            <tr><td><strong>Mean ΔP</strong></td><td>&lt;20 mmHg</td><td>20–39 mmHg</td></tr>
+                                            <tr><td><strong>AVA</strong></td><td>>1.5 cm²</td><td>1.0–1.5 cm²</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>No symptoms → NO intervention</strong> (AVR not indicated for Stage B)</li>
+                                        <li>Treat hypertension (target BP &lt;130/80 mmHg) — afterload reduction is beneficial</li>
+                                        <li>Statin therapy if indicated for primary/secondary prevention (no proven effect on AS progression)</li>
+                                        <li>Avoid vigorous dehydration (can reduce preload and unmask low-output state)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Severity</th><th>Clinical Follow-up</th><th>Echo Interval</th><th>Key Monitoring Points</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Mild AS</strong></td><td>Annual</td><td>q3–5 years</td><td>Symptoms, Vmax progression, LV function</td></tr>
+                                            <tr><td><strong>Moderate AS</strong></td><td>Annual</td><td>q1–2 years</td><td>Rate of progression (ΔVmax/year), LVH, EF</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.4rem; font-size:0.8rem; color:#5a6a7a;">
+                                        <strong>Referral trigger:</strong> If progression to Vmax ≥3.5 m/s or rapid progression (ΔVmax ≥0.3 m/s/year), refer to cardiology for closer monitoring.
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- STAGE C1 -->
+                            <div id="node-as-c1" class="tree-node stage-c">
+                                <div class="question">🟠 <strong>Stage C1: Asymptomatic Severe AS</strong> (EF ≥50%)</div>
+                                <div class="outcome-box outcome-yellow">
+                                    <div class="label">Severe AS Criteria (all must be met for high-gradient AS)</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>Vmax ≥4.0 m/s</strong> and/or <strong>Mean ΔP ≥40 mmHg</strong></li>
+                                        <li><strong>AVA ≤1.0 cm²</strong> (or AVA indexed ≤0.6 cm²/m²)</li>
+                                        <li><strong>EF ≥50%</strong> — normal LV systolic function</li>
+                                        <li>Patient reports <strong>NO symptoms</strong> (confirm with exercise testing if equivocal)</li>
+                                    </ul>
+                                    <div style="margin-top:0.8rem; font-weight:600; color:#6b3a1a;">📋 Management — Risk Stratify:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Risk Feature</th><th>Action</th><th>Class</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Vmax ≥5.0 m/s or Mean ΔP ≥60 mmHg</td><td><strong>Refer for AVR</strong> (even without symptoms)</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>Abnormal exercise test (↓BP, ↓capacity)</td><td><strong>Refer for AVR</strong></td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>BNP >3× normal for age/sex</td><td><strong>Refer for AVR</strong></td><td><span class="pill pill-orange">IIb</span></td></tr>
+                                            <tr><td>Rapid progression (ΔVmax ≥0.3 m/s/year)</td><td><strong>Refer for AVR</strong></td><td><span class="pill pill-orange">IIb</span></td></tr>
+                                            <tr><td>Severe valve calcification on CT (calcium score)</td><td><strong>Consider AVR</strong></td><td><span class="pill pill-orange">IIb</span></td></tr>
+                                            <tr><td>None of the above</td><td><strong>Watchful waiting</strong> — close surveillance</td><td>—</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring (if watchful waiting):</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>Clinical review + echo:</strong> q6–12 months</li>
+                                        <li><strong>Exercise testing:</strong> Consider annually to unmask symptoms</li>
+                                        <li><strong>BNP:</strong> q6–12 months (rising BNP is a warning sign)</li>
+                                        <li><strong>Patient education:</strong> Report any new symptoms IMMEDIATELY (angina, syncope, dyspnoea, decreased exercise tolerance)</li>
+                                        <li><strong>Refer to Heart Valve Team:</strong> When any trigger develops or Vmax approaches 5.0 m/s</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STAGE C2 -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage C2: Asymptomatic Severe AS with LV Dysfunction</strong> (EF &lt;50%)</div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li>Severe AS criteria met (AVA ≤1.0 cm²)</li>
+                                        <li><strong>EF &lt;50%</strong> — LV systolic dysfunction attributable to AS</li>
+                                        <li>Patient may be asymptomatic but EF is depressed</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>REFER FOR AVR — Class I (strong recommendation)</strong></li>
+                                        <li>EF &lt;50% is an independent indication for intervention regardless of symptoms</li>
+                                        <li>Proceed to TAVI vs SAVR decision based on age, STS score, frailty, anatomy</li>
+                                        <li>Do NOT delay — LV dysfunction may not fully recover after AVR if waiting too long</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STAGE D1 -->
+                            <div id="node-as-d1" class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage D1: Symptomatic Severe High-Gradient AS</strong></div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li><strong>Vmax ≥4.0 m/s</strong> and/or <strong>Mean ΔP ≥40 mmHg</strong></li>
+                                        <li><strong>AVA ≤1.0 cm²</strong></li>
+                                        <li><strong>Symptomatic:</strong> Angina, syncope, dyspnoea, HF symptoms</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management — URGENT Referral:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>REFER FOR AVR — Class I (strong recommendation)</strong></li>
+                                        <li>Symptomatic severe AS has a dismal prognosis without AVR: ~50% mortality at 1–2 years</li>
+                                        <li>AVR is the ONLY effective treatment — no medical therapy improves survival</li>
+                                        <li>Refer to Heart Valve Team within <strong>days to weeks</strong></li>
+                                        <li>Proceed to TAVI vs SAVR decision</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STAGE D2 -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage D2: Low-Flow Low-Gradient AS with Reduced EF</strong></div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li><strong>AVA ≤1.0 cm²</strong>, <strong>Mean ΔP &lt;40 mmHg</strong></li>
+                                        <li><strong>EF &lt;50%</strong>, <strong>SVi ≤35 mL/m²</strong></li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>Dobutamine stress echocardiography (DSE)</strong> — Class I to distinguish true severe AS from pseudo-severe AS</li>
+                                        <li><strong>If DSE shows contractile reserve (↑SV ≥20%):</strong> → True severe AS → <strong>AVR Class I</strong></li>
+                                        <li><strong>If DSE shows no contractile reserve:</strong> → May still benefit from AVR (Class IIa) but higher operative risk</li>
+                                        <li><strong>CT calcium scoring:</strong> Useful if DSE inconclusive. Agatston score >2000 (men) or >1200 (women) suggests true severe AS</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- STAGE D3 -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage D3: Low-Flow Low-Gradient AS with Preserved EF</strong> (Paradoxical LF-LG)</div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li><strong>AVA ≤1.0 cm²</strong>, <strong>Mean ΔP &lt;40 mmHg</strong></li>
+                                        <li><strong>EF ≥50%</strong> but <strong>SVi ≤35 mL/m²</strong> (low flow due to small LV cavity, concentric remodelling)</li>
+                                        <li>Typically elderly, hypertensive, with small hypertrophied LV</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li>Challenging diagnosis — requires expert echo and clinical correlation</li>
+                                        <li><strong>CT calcium scoring</strong> strongly recommended to confirm severity</li>
+                                        <li><strong>If symptomatic + confirmed severe AS:</strong> → <strong>AVR Class I</strong></li>
+                                        <li><strong>If asymptomatic:</strong> → Close surveillance, consider AVR if high calcium score or rising BNP</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT: TAVI vs SAVR & Medical Therapy -->
+                <div>
+                    <!-- TAVI vs SAVR Decision -->
+                    <div class="card">
+                        <div class="card-header"><span>🔧 TAVI vs SAVR Decision Algorithm</span><span class="badge badge-blue">Shared Decision-Making</span></div>
+                        <div class="card-body">
+                            <div class="highlight-box" style="margin-bottom:1rem;">
+                                <strong>Principle:</strong> Decision must be made by the <strong>Multidisciplinary Heart Valve Team</strong> incorporating patient preferences, anatomy, and risk assessment.
+                            </div>
+                            <table class="treatment-table">
+                                <thead><tr><th>Factor</th><th>Favours TAVI</th><th>Favours SAVR</th></tr></thead>
+                                <tbody>
+                                    <tr><td><strong>Age</strong></td><td>≥65–80 years</td><td>&lt;65 years (especially &lt;50)</td></tr>
+                                    <tr><td><strong>STS-PROM</strong></td><td>≥4% (intermediate/high risk) or ≥8% (high risk)</td><td>&lt;4% (low risk)</td></tr>
+                                    <tr><td><strong>Frailty</strong></td><td>Significant (2+ frailty criteria)</td><td>None or minimal</td></tr>
+                                    <tr><td><strong>Valve durability</strong></td><td>Acceptable (bioprosthetic, ~10–15 years)</td><td>Mechanical valve option for patients &lt;50 years (lifetime durability)</td></tr>
+                                    <tr><td><strong>Concomitant CAD</strong></td><td>PCI feasible or CAD not requiring revascularisation</td><td>CABG required</td></tr>
+                                    <tr><td><strong>Other cardiac surgery needed</strong></td><td>None</td><td>Need for other valve surgery, aortic surgery, or Maze procedure</td></tr>
+                                    <tr><td><strong>Vascular access</strong></td><td>Transfemoral access adequate (≥5.5–6.0 mm)</td><td>Severe PAD, poor transfemoral access</td></tr>
+                                    <tr><td><strong>Aortic annulus size</strong></td><td>Within TAVI device range (21–29 mm typically)</td><td>Outside TAVI range</td></tr>
+                                    <tr><td><strong>Bicuspid AV</strong></td><td>Selected cases (experienced centres)</td><td>Most bicuspid AV (especially with aortopathy)</td></tr>
+                                    <tr><td><strong>Endocarditis risk</strong></td><td>Lower lifetime risk acceptable</td><td>Mechanical valve preferred if already on anticoagulation</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="note note-info" style="font-size:0.8rem;">
+                                <strong>Key Trials:</strong><br>
+                                • <strong>PARTNER 3</strong> (low-risk, balloon-expandable): TAVI non-inferior to SAVR for death/stroke/rehospitalisation at 2 years. Lower rates of AF, bleeding, AKI with TAVI.<br>
+                                • <strong>Evolut Low Risk</strong> (low-risk, self-expanding): TAVI superior to SAVR for death/disabling stroke at 2 years.<br>
+                                • <strong>PARTNER 2</strong> (intermediate-risk): TAVI non-inferior to SAVR at 5 years.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Therapy -->
+                    <div class="card">
+                        <div class="card-header"><span>💊 Medical Therapy for AS</span><span class="badge badge-orange">Symptom Management</span></div>
+                        <div class="card-body">
+                            <table class="treatment-table">
+                                <thead><tr><th>Clinical Scenario</th><th>Medical Therapy</th><th>Evidence/Caveats</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Hypertension</strong></td>
+                                        <td>ACEi/ARB (start low, titrate slowly)</td>
+                                        <td>Safe and beneficial. Target BP &lt;130/80 mmHg. Avoid excessive afterload reduction if severe AS.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Heart failure symptoms while awaiting AVR</strong></td>
+                                        <td>Diuretics (furosemide) for congestion</td>
+                                        <td>Use cautiously — avoid excessive preload reduction. Can cause hypotension in severe AS.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Atrial fibrillation</strong></td>
+                                        <td>Rate control (BB, CCB) or rhythm control; Anticoagulation (DOAC or warfarin)</td>
+                                        <td>Avoid rapid ventricular rates — loss of atrial kick poorly tolerated. Early cardioversion if unstable.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Statin therapy</strong></td>
+                                        <td>Indicated for standard ASCVD prevention</td>
+                                        <td>Does NOT slow AS progression (multiple RCTs negative). Use only for standard indications.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Inoperable symptomatic severe AS</strong></td>
+                                        <td>Palliative care, diuretics, opioids for dyspnoea</td>
+                                        <td>Consider palliative TAVI if any possibility of benefit. Comfort-focused care if truly no options.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="note note-warning" style="font-size:0.8rem;">
+                                <strong>⚠️ Key Point:</strong> No medical therapy improves survival in severe symptomatic AS. AVR is the ONLY definitive treatment. Medical therapy is a bridge to AVR or palliative measure only.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Summary -->
+                    <div class="card">
+                        <div class="card-header"><span>📅 AS Monitoring Schedule Summary</span><span class="badge badge-green">Surveillance</span></div>
+                        <div class="card-body">
+                            <div class="monitoring-schedule">
+                                <div class="monitoring-card" style="background:#e8f5e8;">
+                                    <div class="freq">q3–5y</div>
+                                    <div class="label-text">Stage A (at risk)<br>Mild AS (Stage B)</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fdf5e8;">
+                                    <div class="freq">q1–2y</div>
+                                    <div class="label-text">Moderate AS (Stage B)</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fef0e8;">
+                                    <div class="freq">q6–12m</div>
+                                    <div class="label-text">Severe Asymptomatic<br>(Stage C1)</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fee8e8;">
+                                    <div class="freq">Days–Weeks</div>
+                                    <div class="label-text">Symptomatic Severe<br>(Stage D) → AVR</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== AORTIC REGURGITATION SECTION ===== -->
+        <div id="section-ar" class="valve-section" style="display:none;">
+            <h2>💧 Aortic Regurgitation — Complete Management Algorithm</h2>
+
+            <div class="grid-2col">
+                <div>
+                    <div class="card">
+                        <div class="card-header"><span>🔍 AR Classification & Diagnostic Criteria</span><span class="badge">Acute vs Chronic</span></div>
+                        <div class="card-body">
+
+                            <!-- ACUTE AR -->
+                            <div class="tree-node stage-d">
+                                <div class="question">⚡ <strong>Acute Severe AR</strong> — Surgical Emergency</div>
+                                <div class="outcome-box outcome-red">
+                                    <div class="label">Causes: Endocarditis, Aortic Dissection (Type A), Trauma, Prosthetic Valve Dysfunction</div>
+                                    <ul style="margin:0.4rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>Clinical presentation:</strong> Sudden severe dyspnoea, pulmonary oedema, cardiogenic shock</li>
+                                        <li><strong>Physical exam:</strong> Soft or absent diastolic murmur (rapid equalisation of pressures), tachycardia, narrow pulse pressure (unlike chronic AR), pulmonary oedema</li>
+                                        <li><strong>Echo:</strong> Premature mitral valve closure (M-mode), short pressure half-time (PHT &lt;200 ms), dense continuous-wave Doppler signal</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>EMERGENCY SURGICAL CONSULTATION — Class I</strong></li>
+                                        <li>Medical stabilisation as bridge: IV diuretics, IV vasodilators (nitroprusside), inotropes (dobutamine)</li>
+                                        <li><strong>Beta-blockers RELATIVELY CONTRAINDICATED</strong> — reduce compensatory tachycardia</li>
+                                        <li><strong>IABP CONTRAINDICATED</strong> — increases regurgitation</li>
+                                        <li>Mortality approaches 75% without urgent surgery</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- CHRONIC AR - Stage B -->
+                            <div class="tree-node stage-b">
+                                <div class="question">🟡 <strong>Stage B: Progressive (Mild–Moderate) Chronic AR</strong></div>
+                                <div class="outcome-box outcome-yellow">
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Parameter</th><th>Mild AR</th><th>Moderate AR</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>VC (Vena Contracta)</strong></td><td>&lt;0.3 cm</td><td>0.3–0.6 cm</td></tr>
+                                            <tr><td><strong>RegVol</strong></td><td>&lt;30 mL</td><td>30–59 mL</td></tr>
+                                            <tr><td><strong>RegFrac</strong></td><td>&lt;30%</td><td>30–49%</td></tr>
+                                            <tr><td><strong>EROA</strong></td><td>&lt;0.1 cm²</td><td>0.1–0.29 cm²</td></tr>
+                                            <tr><td><strong>LV dimensions</strong></td><td>Normal</td><td>Normal or mildly increased</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>No surgery indicated</strong> for Stage B AR</li>
+                                        <li><strong>Treat hypertension aggressively</strong> — ACEi/ARB or dihydropyridine CCB (amlodipine) first-line</li>
+                                        <li>Vasodilator therapy reduces afterload → decreases regurgitant fraction → delays LV dilatation</li>
+                                        <li>Treat underlying cause if identifiable (e.g., aortic root dilation in Marfan/BAV)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Severity</th><th>Clinical Follow-up</th><th>Echo Interval</th><th>Key Measurements</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Mild AR</strong></td><td>Annual</td><td>q3–5 years</td><td>LVEDD, LVESD, EF, AR severity</td></tr>
+                                            <tr><td><strong>Moderate AR</strong></td><td>Annual</td><td>q1–2 years</td><td>LV dimensions trending, LVESD, EF, AR severity, aortic root size</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- CHRONIC AR - Stage C -->
+                            <div class="tree-node stage-c">
+                                <div class="question">🟠 <strong>Stage C: Asymptomatic Severe Chronic AR</strong></div>
+                                <div class="outcome-box outcome-yellow">
+                                    <div class="label">Severe Chronic AR Criteria</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>VC ≥0.6 cm</strong></li>
+                                        <li><strong>EROA ≥0.3 cm²</strong></li>
+                                        <li><strong>RegVol ≥60 mL/beat</strong></li>
+                                        <li><strong>RegFrac ≥50%</strong></li>
+                                        <li>Holodiastolic flow reversal in descending aorta</li>
+                                        <li><strong>LVESD >50 mm</strong> or <strong>LVESDi >25 mm/m²</strong> (indicating LV decompensation)</li>
+                                    </ul>
+                                    <div style="margin-top:0.8rem; font-weight:600; color:#6b3a1a;">📋 Surgical Triggers — Refer for AVR if ANY of:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Trigger</th><th>Threshold</th><th>Class</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>EF decreasing</td><td><strong>EF ≤55%</strong></td><td><span class="pill pill-red">I</span></td></tr>
+                                            <tr><td>LVESD increasing</td><td><strong>LVESD >50 mm</strong> or <strong>LVESDi >25 mm/m²</strong></td><td><span class="pill pill-red">I</span></td></tr>
+                                            <tr><td>Progressive LV dilatation on serial echo</td><td>Rising LVESD trending toward threshold</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>Undergoing other cardiac surgery</td><td>Any severity of AR</td><td><span class="pill pill-red">I</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring (if watchful waiting):</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>Clinical review + echo:</strong> q6–12 months</li>
+                                        <li>Serial measurement of <strong>LVESD, LVEDD, EF</strong> — rising trends warrant earlier surgery</li>
+                                        <li><strong>Exercise testing:</strong> Consider annually (especially if equivocal symptoms)</li>
+                                        <li><strong>Medical therapy:</strong> ACEi/ARB or CCB to reduce afterload (Class IIb for delaying surgery)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- CHRONIC AR - Stage D -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage D: Symptomatic Severe Chronic AR</strong></div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li>Severe AR criteria met + <strong>symptoms present</strong> (dyspnoea, orthopnoea, PND, angina, fatigue)</li>
+                                        <li>May have LV dysfunction (EF ≤55%) or LV dilatation (LVESD >50 mm)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>REFER FOR AVR — Class I (regardless of EF)</strong></li>
+                                        <li>Symptoms alone are sufficient indication, even if EF and LV dimensions are preserved</li>
+                                        <li>TAVI is NOT standard for AR (off-label only in select cases). <strong>SAVR is the standard.</strong></li>
+                                        <li>Medical therapy is a bridge only — AVR is the definitive treatment</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Medical Therapy for AR -->
+                    <div class="card">
+                        <div class="card-header"><span>💊 Medical Therapy for Chronic AR</span><span class="badge badge-blue">Afterload Reduction</span></div>
+                        <div class="card-body">
+                            <table class="treatment-table">
+                                <thead><tr><th>Indication</th><th>Therapy</th><th>Evidence/Rationale</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Hypertension in AR</strong></td>
+                                        <td><strong>ACEi/ARB</strong> or <strong>Dihydropyridine CCB</strong> (amlodipine, nifedipine)</td>
+                                        <td>Reduces systemic afterload → decreases regurgitant fraction → slows LV dilatation. Target BP &lt;130/80.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Asymptomatic severe AR with normal LV</strong></td>
+                                        <td><strong>ACEi/ARB</strong> or <strong>CCB</strong> (if hypertensive or normotensive)</td>
+                                        <td>Class IIb — may delay need for surgery by reducing LV volume overload. Not a substitute for appropriate surgical referral.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Symptomatic severe AR awaiting surgery</strong></td>
+                                        <td><strong>ACEi/ARB + Diuretics</strong> (if congested)</td>
+                                        <td>Bridge to surgery. Afterload reduction + preload reduction for symptom relief.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AR due to aortopathy</strong> (Marfan, BAV with aneurysm)</td>
+                                        <td><strong>BB (losartan or atenolol)</strong> or <strong>ARB (losartan)</strong></td>
+                                        <td>Reduces aortic wall shear stress. May slow aortic root dilation. Losartan studied in Marfan.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Beta-blockers in isolated AR</strong></td>
+                                        <td><strong>NOT first-line</strong> for afterload reduction</td>
+                                        <td>BB can reduce compensatory tachycardia and increase diastolic filling time → may worsen regurgitation. Use only for specific indications (AF, CAD, aortopathy).</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="note note-info" style="font-size:0.8rem;">
+                                <strong>Monitoring on vasodilator therapy:</strong> Reassess LV dimensions and EF q6–12 months. If LV continues to dilate despite optimal medical therapy → refer for AVR.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Summary -->
+                    <div class="card">
+                        <div class="card-header"><span>📅 AR Monitoring Schedule Summary</span><span class="badge badge-green">Surveillance</span></div>
+                        <div class="card-body">
+                            <div class="monitoring-schedule">
+                                <div class="monitoring-card" style="background:#e8f5e8;">
+                                    <div class="freq">q3–5y</div>
+                                    <div class="label-text">Mild AR<br>Normal LV dimensions</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fdf5e8;">
+                                    <div class="freq">q1–2y</div>
+                                    <div class="label-text">Moderate AR<br>Mild LV dilatation</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fef0e8;">
+                                    <div class="freq">q6–12m</div>
+                                    <div class="label-text">Severe Asymptomatic<br>LVESD 40–50 mm</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fee8e8;">
+                                    <div class="freq">Days–Weeks</div>
+                                    <div class="label-text">Symptomatic or<br>EF ≤55% or LVESD >50 → AVR</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MITRAL REGURGITATION SECTION ===== -->
+        <div id="section-mr" class="valve-section" style="display:none;">
+            <h2>🔵 Mitral Regurgitation — Complete Management Algorithm</h2>
+
+            <div class="grid-2col">
+                <div>
+                    <div class="card">
+                        <div class="card-header"><span>🔍 Primary (Degenerative) MR — Staging & Management</span><span class="badge">ACC/AHA Stage A–D</span></div>
+                        <div class="card-body">
+
+                            <!-- PRIMARY MR - Stage B -->
+                            <div class="tree-node stage-b">
+                                <div class="question">🟡 <strong>Stage B: Progressive Primary MR</strong> (Mild–Moderate)</div>
+                                <div class="outcome-box outcome-yellow">
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Parameter</th><th>Mild</th><th>Moderate</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>VC</strong></td><td>&lt;0.3 cm</td><td>0.3–0.69 cm</td></tr>
+                                            <tr><td><strong>EROA</strong></td><td>&lt;0.2 cm²</td><td>0.2–0.39 cm²</td></tr>
+                                            <tr><td><strong>RegVol</strong></td><td>&lt;30 mL</td><td>30–59 mL</td></tr>
+                                            <tr><td><strong>LVESD</strong></td><td>Normal</td><td>Normal or mildly ↑</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>No surgery indicated</strong> for Stage B primary MR</li>
+                                        <li><strong>Treat hypertension</strong> — afterload reduction reduces MR severity</li>
+                                        <li>If AF develops → rate/rhythm control + anticoagulation</li>
+                                        <li><strong>No proven medical therapy</strong> to delay MR progression specifically (vasodilators not routinely indicated unless hypertensive)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Severity</th><th>Clinical Follow-up</th><th>Echo Interval</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Mild primary MR</strong></td><td>Annual</td><td>q3–5 years</td></tr>
+                                            <tr><td><strong>Moderate primary MR</strong></td><td>Annual</td><td>q1–2 years</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- PRIMARY MR - Stage C -->
+                            <div class="tree-node stage-c">
+                                <div class="question">🟠 <strong>Stage C: Asymptomatic Severe Primary MR</strong></div>
+                                <div class="outcome-box outcome-yellow">
+                                    <div class="label">Severe Primary MR Criteria</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>VC ≥0.7 cm</strong></li>
+                                        <li><strong>EROA ≥0.4 cm²</strong></li>
+                                        <li><strong>RegVol ≥60 mL</strong></li>
+                                        <li><strong>Flail leaflet</strong> or ruptured papillary muscle</li>
+                                        <li><strong>LVESD ≥40 mm</strong> (even if asymptomatic)</li>
+                                    </ul>
+                                    <div style="margin-top:0.8rem; font-weight:600; color:#6b3a1a;">📋 Surgical Triggers:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Trigger</th><th>Threshold</th><th>Class</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>LV dysfunction</td><td><strong>EF 30–60%</strong> or <strong>LVESD ≥40 mm</strong></td><td><span class="pill pill-red">I</span></td></tr>
+                                            <tr><td>New-onset AF</td><td>Any AF in setting of severe MR</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>PASP >50 mmHg</td><td>Pulmonary hypertension at rest</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>High likelihood of successful repair (>95%)</td><td>At Heart Valve Centre of Excellence with low operative risk</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>Progressive LV dilatation on serial echo</td><td>LVESD trending toward 40 mm</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring (if watchful waiting):</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>Clinical review + echo:</strong> q6–12 months</li>
+                                        <li>Track LVESD, EF, PASP, and LA volume serially</li>
+                                        <li><strong>Exercise testing:</strong> Consider if equivocal symptoms or to assess functional capacity</li>
+                                        <li><strong>BNP:</strong> Rising levels may precede symptoms and suggest need for intervention</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- PRIMARY MR - Stage D -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Stage D: Symptomatic Severe Primary MR</strong></div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li>Severe MR criteria + <strong>symptoms</strong> (dyspnoea, orthopnoea, PND, fatigue, oedema)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>REFER FOR MV SURGERY — Class I (if EF >30%)</strong></li>
+                                        <li><strong>Mitral valve REPAIR is preferred over replacement</strong> when anatomically feasible (better outcomes, no need for lifelong anticoagulation)</li>
+                                        <li>If EF ≤30% → surgery still reasonable (Class IIa) but higher risk. Consider TEER if prohibitive surgical risk.</li>
+                                        <li><strong>TEER (MitraClip™):</strong> Reserved for prohibitive surgical risk with suitable anatomy (A2-P2 pathology ideal)</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- SECONDARY MR -->
+                    <div class="card">
+                        <div class="card-header"><span>🟣 Secondary (Functional) MR — Management</span><span class="badge badge-purple">COAPT Criteria</span></div>
+                        <div class="card-body">
+                            <div class="tree-node" style="border-left-color: #5a3d6b;">
+                                <div class="question"><strong>Secondary MR Management Pathway</strong></div>
+                                <div class="outcome-box outcome-blue">
+                                    <ol style="margin:0.3rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>Step 1: Optimise GDMT</strong> for ≥3–6 months<br>
+                                            <span style="font-size:0.8rem;">ACEi/ARB/ARNI + BB + MRA + SGLT2i at maximally tolerated doses</span></li>
+                                        <li><strong>Step 2: CRT</strong> if LBBB + QRS >150 ms + EF ≤35%</li>
+                                        <li><strong>Step 3: Revascularisation</strong> if ischaemic MR with viable myocardium</li>
+                                        <li><strong>Step 4: If persistent severe MR + symptoms</strong> despite optimal GDMT → TEER evaluation</li>
+                                    </ol>
+                                    <div style="margin-top:0.8rem; font-weight:600; color:#3a1a5a;">COAPT Criteria for TEER Benefit:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li>EF 20–50%, LVESD ≤70 mm</li>
+                                        <li>EROA ≥0.4 cm² (or ≥0.3 cm² if ischaemic)</li>
+                                        <li>Suitable mitral valve anatomy for clipping</li>
+                                        <li>On optimal GDMT (maximally tolerated)</li>
+                                    </ul>
+                                    <div style="margin-top:0.5rem; font-size:0.8rem; color:#5a6a7a;">
+                                        <strong>COAPT Trial Results:</strong> TEER + GDMT vs GDMT alone: ↓HF hospitalisations by 47%, ↓all-cause mortality by 38% at 2 years. Benefit limited to patients meeting COAPT entry criteria (disproportionate MR).
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- Medical Therapy for MR -->
+                    <div class="card">
+                        <div class="card-header"><span>💊 Medical Therapy for MR</span><span class="badge badge-blue">GDMT</span></div>
+                        <div class="card-body">
+                            <table class="treatment-table">
+                                <thead><tr><th>MR Type</th><th>Medical Therapy</th><th>Rationale</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Primary MR with HTN</strong></td>
+                                        <td>ACEi/ARB, diuretics if congested</td>
+                                        <td>Afterload reduction decreases regurgitant fraction</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Primary MR with AF</strong></td>
+                                        <td>Rate/rhythm control + anticoagulation (DOAC or warfarin)</td>
+                                        <td>AF poorly tolerated in severe MR. Restore sinus rhythm if possible.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Secondary MR (HFrEF)</strong></td>
+                                        <td><strong>ARNI (sacubitril/valsartan)</strong> + BB + MRA + SGLT2i</td>
+                                        <td>ARNI superior to ACEi for reducing MR severity (PROVE-HF sub-study). GDMT reduces LV volumes → reduces MR.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Secondary MR with congestion</strong></td>
+                                        <td>Loop diuretics (furosemide, torsemide)</td>
+                                        <td>Preload reduction alleviates pulmonary congestion</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Summary -->
+                    <div class="card">
+                        <div class="card-header"><span>📅 MR Monitoring Schedule Summary</span><span class="badge badge-green">Surveillance</span></div>
+                        <div class="card-body">
+                            <div class="monitoring-schedule">
+                                <div class="monitoring-card" style="background:#e8f5e8;">
+                                    <div class="freq">q3–5y</div>
+                                    <div class="label-text">Mild MR<br>Normal LV/LA size</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fdf5e8;">
+                                    <div class="freq">q1–2y</div>
+                                    <div class="label-text">Moderate MR<br>Mild LV/LA dilatation</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fef0e8;">
+                                    <div class="freq">q6–12m</div>
+                                    <div class="label-text">Severe Asymptomatic<br>LVESD 35–40 mm</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fee8e8;">
+                                    <div class="freq">Days–Weeks</div>
+                                    <div class="label-text">Symptomatic or<br>LVESD ≥40 or EF 30–60% → Surgery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== MITRAL STENOSIS SECTION ===== -->
+        <div id="section-ms" class="valve-section" style="display:none;">
+            <h2>🟣 Mitral Stenosis — Complete Management Algorithm</h2>
+
+            <div class="grid-2col">
+                <div>
+                    <div class="card">
+                        <div class="card-header"><span>🔍 MS Staging & Diagnostic Criteria</span><span class="badge">Rheumatic >90%</span></div>
+                        <div class="card-body">
+
+                            <!-- MILD-MODERATE MS -->
+                            <div class="tree-node stage-b">
+                                <div class="question">🟡 <strong>Mild–Moderate MS</strong> (MVA >1.5 cm²)</div>
+                                <div class="outcome-box outcome-yellow">
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Parameter</th><th>Mild MS</th><th>Moderate MS</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>MVA (planimetry)</strong></td><td>>1.5 cm²</td><td>1.0–1.5 cm²</td></tr>
+                                            <tr><td><strong>PHT</strong></td><td>&lt;100 ms</td><td>100–150 ms</td></tr>
+                                            <tr><td><strong>Mean ΔP</strong></td><td>&lt;5 mmHg</td><td>5–10 mmHg</td></tr>
+                                            <tr><td><strong>PASP</strong></td><td>&lt;30 mmHg</td><td>30–50 mmHg</td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📋 Management:</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>No intervention indicated</strong> for mild–moderate MS</li>
+                                        <li><strong>Rheumatic fever prophylaxis:</strong> Penicillin G benzathine 1.2 million units IM q3–4 weeks (or penicillin V 250 mg PO BID) — continue for 10 years or until age 40 (whichever is longer)</li>
+                                        <li><strong>If AF develops:</strong> Rate control (BB, CCB, digoxin) + <strong>warfarin anticoagulation</strong> (DOACs contraindicated in moderate-severe MS)</li>
+                                        <li>Avoid strenuous activity that increases heart rate (reduced diastolic filling time)</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Severity</th><th>Clinical Follow-up</th><th>Echo Interval</th></tr></thead>
+                                        <tbody>
+                                            <tr><td><strong>Mild MS</strong></td><td>Annual</td><td>q3–5 years</td></tr>
+                                            <tr><td><strong>Moderate MS</strong></td><td>Annual</td><td>q1–2 years</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- SEVERE MS - ASYMPTOMATIC -->
+                            <div class="tree-node stage-c">
+                                <div class="question">🟠 <strong>Asymptomatic Severe MS</strong> (MVA ≤1.5 cm²)</div>
+                                <div class="outcome-box outcome-yellow">
+                                    <div class="label">Severe MS Criteria</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.85rem;">
+                                        <li><strong>MVA ≤1.5 cm²</strong> (very severe ≤1.0 cm²)</li>
+                                        <li><strong>PHT ≥150 ms</strong></li>
+                                        <li><strong>Mean ΔP >10 mmHg</strong> (with normal heart rate)</li>
+                                    </ul>
+                                    <div style="margin-top:0.8rem; font-weight:600; color:#6b3a1a;">📋 Intervention Triggers — Consider PMBC if:</div>
+                                    <table class="treatment-table">
+                                        <thead><tr><th>Trigger</th><th>Threshold</th><th>Class</th></tr></thead>
+                                        <tbody>
+                                            <tr><td>Pulmonary hypertension</td><td><strong>PASP >50 mmHg</strong> at rest</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>New-onset AF</td><td>Any AF in setting of severe MS</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>Planning pregnancy</td><td>Severe MS + desire for pregnancy</td><td><span class="pill pill-green">IIa</span></td></tr>
+                                            <tr><td>Very severe MS (MVA ≤1.0 cm²)</td><td>Even without symptoms</td><td><span class="pill pill-orange">IIb</span></td></tr>
+                                            <tr><td>High thromboembolic risk</td><td>Prior embolism + LA spontaneous contrast</td><td><span class="pill pill-orange">IIb</span></td></tr>
+                                        </tbody>
+                                    </table>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#6b3a1a;">📅 Monitoring (if no intervention triggers):</div>
+                                    <ul style="margin:0.2rem 0 0 1.2rem; font-size:0.83rem;">
+                                        <li><strong>Clinical review + echo:</strong> q6–12 months</li>
+                                        <li>Monitor for AF development, PASP elevation, symptom development</li>
+                                        <li><strong>Exercise testing:</strong> Consider to unmask symptoms or assess exercise PASP response</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- SEVERE MS - SYMPTOMATIC -->
+                            <div class="tree-node stage-d">
+                                <div class="question">🔴 <strong>Symptomatic Severe MS</strong> (MVA ≤1.5 cm² + Symptoms)</div>
+                                <div class="outcome-box outcome-red">
+                                    <ul style="margin:0; padding-left:1.2rem; font-size:0.85rem;">
+                                        <li>Dyspnoea, orthopnoea, PND, fatigue, haemoptysis, right heart failure</li>
+                                        <li>Symptoms often triggered by: Exercise, pregnancy, AF with rapid ventricular response, infection</li>
+                                    </ul>
+                                    <div style="margin-top:0.6rem; font-weight:600; color:#7a1f1f;">📋 Management — INTERVENE:</div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <!-- PMBC vs Surgery -->
+                    <div class="card">
+                        <div class="card-header"><span>🔧 PMBC vs Surgical Decision</span><span class="badge badge-purple">Wilkins Score</span></div>
+                        <div class="card-body">
+                            <div class="highlight-box" style="margin-bottom:1rem;">
+                                <strong>Wilkins Score</strong> (0–16): Evaluates 4 components, each scored 0–4:<br>
+                                • Leaflet mobility • Leaflet thickening • Subvalvular thickening • Calcification<br>
+                                <strong>Score ≤8 = Favourable for PMBC. Score >8 = Consider surgery.</strong>
+                            </div>
+                            <table class="treatment-table">
+                                <thead><tr><th>Valve Morphology</th><th>Recommendation</th><th>Class</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Favourable (Wilkins ≤8)</strong><br>No LA thrombus, MR ≤mild</td>
+                                        <td><strong>PMBC</strong> — catheter-based balloon commissurotomy</td>
+                                        <td><span class="pill pill-red">I</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Unfavourable but not prohibitive</strong></td>
+                                        <td><strong>PMBC</strong> if high surgical risk<br><strong>Surgical commissurotomy or MVR</strong> if low surgical risk</td>
+                                        <td><span class="pill pill-green">IIa/IIb</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Prohibitive for PMBC</strong><br>Heavy calcification, severe MR, LA thrombus despite anticoagulation</td>
+                                        <td><strong>Surgical MVR</strong> (mechanical if age &lt;50, bioprosthetic if age >65)</td>
+                                        <td><span class="pill pill-red">I</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="note note-info" style="font-size:0.8rem;">
+                                <strong>PMBC Outcomes:</strong> Successful PMBC achieves MVA >1.5 cm² and >50% reduction in mean gradient. Restenosis rate ~10–20% at 5–10 years. Repeat PMBC possible if restenosis occurs with favourable anatomy.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Therapy for MS -->
+                    <div class="card">
+                        <div class="card-header"><span>💊 Medical Therapy for MS</span><span class="badge badge-blue">Rate Control</span></div>
+                        <div class="card-body">
+                            <table class="treatment-table">
+                                <thead><tr><th>Indication</th><th>Therapy</th><th>Key Points</th></tr></thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>AF — Rate control</strong></td>
+                                        <td><strong>BB (metoprolol, atenolol)</strong> first-line; CCB (diltiazem, verapamil) or digoxin as alternatives</td>
+                                        <td>Avoid tachycardia — reduced diastolic filling time → ↑LA pressure → pulmonary oedema. Target resting HR &lt;80 bpm.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AF — Anticoagulation</strong></td>
+                                        <td><strong>Warfarin ONLY</strong> (INR 2.5–3.5)</td>
+                                        <td><strong>DOACs CONTRAINDICATED</strong> in moderate-severe MS (not studied, theoretical risk of thromboembolism). Warfarin is mandatory.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>AF — Rhythm control</strong></td>
+                                        <td>Electrical cardioversion (if unstable) or pharmacological (amiodarone, flecainide)</td>
+                                        <td>Restore sinus rhythm early — AF poorly tolerated in MS. Anticoagulate ≥3 weeks before elective cardioversion or TEE-guided.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Congestion / Heart failure</strong></td>
+                                        <td>Loop diuretics (furosemide), salt restriction</td>
+                                        <td>Preload reduction improves pulmonary congestion. Avoid excessive diuresis → hypotension.</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Rheumatic fever prophylaxis</strong></td>
+                                        <td>Penicillin G benzathine 1.2 million units IM q3–4 weeks</td>
+                                        <td>Continue for ≥10 years or until age 40 (whichever longer). Lifelong if severe rheumatic heart disease.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Monitoring Summary -->
+                    <div class="card">
+                        <div class="card-header"><span>📅 MS Monitoring Schedule Summary</span><span class="badge badge-green">Surveillance</span></div>
+                        <div class="card-body">
+                            <div class="monitoring-schedule">
+                                <div class="monitoring-card" style="background:#e8f5e8;">
+                                    <div class="freq">q3–5y</div>
+                                    <div class="label-text">Mild MS<br>MVA >1.5 cm²</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fdf5e8;">
+                                    <div class="freq">q1–2y</div>
+                                    <div class="label-text">Moderate MS<br>MVA 1.0–1.5 cm²</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fef0e8;">
+                                    <div class="freq">q6–12m</div>
+                                    <div class="label-text">Severe Asymptomatic<br>MVA ≤1.5 cm²</div>
+                                </div>
+                                <div class="monitoring-card" style="background:#fee8e8;">
+                                    <div class="freq">Days–Weeks</div>
+                                    <div class="label-text">Symptomatic + MVA ≤1.5<br>→ PMBC or Surgery</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== LEGEND & FOOTER ===== -->
+        <div class="legend">
+            <span>📌 Based on 2020 ACC/AHA & 2021 ESC/EACTS Valvular Heart Disease Guidelines</span>
+            <span>📖 All acronyms defined in Glossary at top</span>
+            <span>⚡ Acute = Emergency | 🟢 Stage A/B = Monitor | 🟠 Stage C = Close Surveillance | 🔴 Stage D = Intervene</span>
+        </div>
+
+        <div style="font-size:0.8rem; color:#5a6a7a; margin-top:0.5rem; border-top:1px solid #dce3eb; padding-top:0.8rem;">
+            <strong>Key References:</strong><br>
+            [1] Otto CM et al. 2020 ACC/AHA Guideline for the Management of Patients With Valvular Heart Disease. Circulation 2021;143:e72–e227.<br>
+            [2] Vahanian A et al. 2021 ESC/EACTS Guidelines for the Management of Valvular Heart Disease. Eur Heart J 2022;43:561–632.<br>
+            [3] Mack MJ et al. PARTNER 3: TAVR with a Balloon-Expandable Valve in Low-Risk Patients. NEJM 2019;380:1695–1705.<br>
+            [4] Popma JJ et al. Evolut Low Risk Trial: TAVR with a Self-Expanding Valve in Low-Risk Patients. NEJM 2019;380:1706–1715.<br>
+            [5] Stone GW et al. COAPT: Transcatheter Mitral-Valve Repair in Patients with Heart Failure. NEJM 2018;379:2307–2318.<br>
+            [6] Feldman T et al. EVEREST II: Percutaneous Repair or Surgery for Mitral Regurgitation. NEJM 2011;364:1395–1406.
+        </div>
+
+        <footer>
+            <strong>⚠️ Important Disclaimer:</strong> This interactive protocol is for educational and clinical decision support purposes only. All treatment decisions must be individualised based on comprehensive patient assessment, including valve anatomy, comorbidities, frailty, surgical risk, and patient preferences. All patients with severe valvular heart disease should be discussed at a multidisciplinary Heart Valve Team meeting. Always consult the most recent guideline updates, local protocols, and current prescribing information. This tool does not replace clinical judgment.
+        </footer>
+    </div>
+
+    <script>
+        let currentValve = 'as';
+
+        function selectValve(valve, element) {
+            currentValve = valve;
+            document.querySelectorAll('.valve-btn').forEach(btn => btn.classList.remove('active-valve'));
+            if (element) element.classList.add('active-valve');
+            document.querySelectorAll('.valve-section').forEach(section => section.style.display = 'none');
+            const sectionMap = { 'as': 'section-as', 'ar': 'section-ar', 'mr': 'section-mr', 'ms': 'section-ms' };
+            if (sectionMap[valve]) document.getElementById(sectionMap[valve]).style.display = 'block';
+            window.scrollTo({ top: document.getElementById(sectionMap[valve]).offsetTop - 100, behavior: 'smooth' });
+        }
+
+        function resetAll() {
+            currentValve = 'as';
+            document.querySelectorAll('.valve-btn').forEach(btn => btn.classList.remove('active-valve'));
+            const asBtn = document.getElementById('btn-as');
+            if (asBtn) asBtn.classList.add('active-valve');
+            document.querySelectorAll('.valve-section').forEach(section => section.style.display = 'none');
+            document.getElementById('section-as').style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            document.getElementById('section-as').style.display = 'block';
+            document.querySelectorAll('.valve-section').forEach((section, index) => {
+                if (index > 0) section.style.display = 'none';
+            });
+            document.getElementById('btn-as').classList.add('active-valve');
+        };
+    </script>
+
+</body>
+</html>
